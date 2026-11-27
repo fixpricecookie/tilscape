@@ -2,6 +2,7 @@ package com.tilcayo.fat
 
 import android.animation.ArgbEvaluator
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -1780,14 +1781,17 @@ class GameView(context: Context) : View(context) {
         drawTilcayo(c, 180f, 345f + bob * 8f, 38f + lvl * 2.6f, 1, bob * 4f, 1f + bob * 0.03f, 1f - bob * 0.03f, lvl, save.skinOf(save.selected))
         text(c, Balance.names[save.selected % Balance.names.size] + " · ур. $lvl", 180f, 440f, 19f, 0xFFFFF3C4.toInt())
 
-        btn(c, "▶  ИГРАТЬ", 50f, 462f, 260f, 78f, k(0xFF00C853)) { startRun() }
-        btn(c, "🐾  ФЕРМА", 50f, 552f, 126f, 58f, k(0xFF7C4DFF),
+        btn(c, "▶  ИГРАТЬ", 50f, 452f, 260f, 66f, k(0xFF00C853)) { startRun() }
+        btn(c, "🎁  НУЛЛ-РЕЖИМ", 50f, 524f, 260f, 52f, k(0xFF6A1B9A), sub = "подарки · раунды · сущности") {
+            context.startActivity(Intent(context, NullActivity::class.java))
+        }
+        btn(c, "🐾  ФЕРМА", 50f, 584f, 126f, 52f, k(0xFF7C4DFF),
             sub = if (save.pending() > 0) "+${save.pending()} 💰" else if (save.freeBoxes > 0) "🎁 бокс ждёт" else null) { goFarm() }
-        btn(c, "⚔  БОСС-РАШ", 184f, 552f, 126f, 58f, k(0xFFE53935)) { scene = Scene.RUSH; sceneTime = 0f }
+        btn(c, "⚔  БОСС-РАШ", 184f, 584f, 126f, 52f, k(0xFFE53935)) { scene = Scene.RUSH; sceneTime = 0f }
         val mc = Mods.count(save.mods)
-        btn(c, "⚙  МОДИФИКАТОРЫ", 50f, 622f, 200f, 56f, k(0xFF00897B),
+        btn(c, "⚙  МОДИФИКАТОРЫ", 50f, 644f, 200f, 50f, k(0xFF00897B),
             sub = if (mc > 0) "$mc вкл · монеты x" + "%.2f".format(Mods.multiplier(save.mods)) else "нет") { scene = Scene.MODS; sceneTime = 0f }
-        btn(c, if (save.sound) "🔊" else "🔇", 258f, 622f, 52f, 56f, k(0xFF5C6BC0)) { toggleSound() }
+        btn(c, if (save.sound) "🔊" else "🔇", 258f, 644f, 50f, 50f, k(0xFF5C6BC0)) { toggleSound() }
 
         // плашка «доступно обновление» — только в главном меню
         if (save.remoteCode > installedCode && save.dismissedCode != save.remoteCode) {
